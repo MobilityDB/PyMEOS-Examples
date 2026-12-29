@@ -1,0 +1,6 @@
+pymeos @ git+https://github.com/MobilityDB/PyMEOS@master
+pandas>=2.0
+matplotlib>=3.7
+geopandas>=0.13
+shapely>=2.0
+movingpandas>=0.16

@@ -16,3 +16,26 @@ The examples provided are divided in two folders:
     - [Temporal Aggregation of Trips](https://libmeos.org/tutorialprograms/meos_aggregate_berlinmod/)
 - [MovingPandas](./MovingPandas):  
   Replicas of [MovingPandas examples](https://github.com/anitagraser/movingpandas-examples) using PyMEOS. (WIP)
+
+## Installation
+
+The notebooks run on the master branch of [PyMEOS](https://github.com/MobilityDB/PyMEOS), whose
+version is 1.4. Its library MEOS comes in the wheels that
+[PyMEOS-CFFI](https://github.com/MobilityDB/PyMEOS-CFFI) builds for each commit of its master branch,
+so nothing is compiled. The [GitHub CLI](https://cli.github.com/), logged in with `gh auth login`,
+downloads them:
+
+```console
+run=$(gh run list --repo MobilityDB/PyMEOS-CFFI --workflow build_wheels.yml --branch master \
+  --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+gh run download $run --repo MobilityDB/PyMEOS-CFFI --name pymeos_cffi-wheels-ubuntu-latest --dir wheels
+```
+
+The wheels of the other systems are `pymeos_cffi-wheels-macos-15` (Apple silicon),
+`pymeos_cffi-wheels-macos-15-intel` and `pymeos_cffi-wheels-windows-latest`.
+
+Each folder has a `requirements.txt` with the packages its notebooks import. In a virtual environment:
+
+```console
+pip install jupyterlab --find-links wheels -r PyMEOS_Examples/requirements.txt -r MovingPandas/requirements.txt
+```
