@@ -1,7 +1,24 @@
 # PyMEOS Examples
 
 
-The examples provided are divided in two folders:
+The examples provided are divided in three folders:
+- [MEOS Examples](./MEOS_Examples)  
+  Ports of the C programs in [meos/examples](https://github.com/MobilityDB/MobilityDB/tree/master/meos/examples)
+  of MobilityDB, each with the name of its C program and the same output:
+
+  | Program | What it does |
+  |---|---|
+  | [01_hello_world](./MEOS_Examples/01_hello_world.py), [01_hello_world_geodetic](./MEOS_Examples/01_hello_world_geodetic.py) | Prints temporal points as WKT and MF-JSON |
+  | [02_ais_read](./MEOS_Examples/02_ais_read.py) | Reads AIS records from a CSV file |
+  | [03_ais_assemble](./MEOS_Examples/03_ais_assemble.py), [03_berlinmod_assemble](./MEOS_Examples/03_berlinmod_assemble.py) | Assembles instants into trips |
+  | [04_ais_store](./MEOS_Examples/04_ais_store.py) | Stores AIS records in a MobilityDB database |
+  | [04_ais_stream_db](./MEOS_Examples/04_ais_stream_db.py), [04_ais_stream_file](./MEOS_Examples/04_ais_stream_file.py) | Streams AIS records to a database or a file through expandable sequences |
+  | [05_berlinmod_disassemble](./MEOS_Examples/05_berlinmod_disassemble.py) | Disassembles trips into instants |
+  | [06_berlinmod_clip](./MEOS_Examples/06_berlinmod_clip.py) | Clips trips to the communes of Brussels |
+  | [07_berlinmod_tile](./MEOS_Examples/07_berlinmod_tile.py) | Splits trips and their speed by tiles |
+  | [08_berlinmod_simplify](./MEOS_Examples/08_berlinmod_simplify.py) | Simplifies trips |
+  | [09_berlinmod_aggregate](./MEOS_Examples/09_berlinmod_aggregate.py) | Computes the extent and the temporal count of trips |
+  | [ais_transform](./MEOS_Examples/ais_transform.py), [floatspanset_agg](./MEOS_Examples/floatspanset_agg.py), [geo_inout](./MEOS_Examples/geo_inout.py) | Transforms coordinates, aggregates span sets, reads and writes geometries |
 - [PyMEOS Examples](./PyMEOS_Examples)  
   Replicas of [Tutorial Programs of MEOS](https://www.libmeos.org/tutorialprograms/) using PyMEOS.
   - [AIS](./PyMEOS_Examples/AIS.ipynb): Contains the PyMEOS examples using AIS data 
@@ -43,8 +60,22 @@ gh run download $run --repo MobilityDB/PyMEOS-CFFI --name pymeos_cffi-wheels-ubu
 The wheels of the other systems are `pymeos_cffi-wheels-macos-15` (Apple silicon),
 `pymeos_cffi-wheels-macos-15-intel` and `pymeos_cffi-wheels-windows-latest`.
 
-Each folder has a `requirements.txt` with the packages its notebooks import. In a virtual environment:
+The two folders of notebooks each have a `requirements.txt` with the packages these import. In a virtual environment:
 
 ```console
 pip install jupyterlab --find-links wheels -r PyMEOS_Examples/requirements.txt -r MovingPandas/requirements.txt
 ```
+
+The programs of `MEOS_Examples` read the data of MobilityDB, so they run from its folder
+`meos/examples`. The two that store their data in a database, `04_ais_store` and `04_ais_stream_db`,
+also need `pip install "psycopg[binary]"` and take the connection string as argument:
+
+```console
+git clone --depth 1 https://github.com/MobilityDB/MobilityDB
+cd MobilityDB/meos/examples
+python <path to this repository>/MEOS_Examples/02_ais_read.py
+```
+
+[`tools/compare_examples.py`](./tools/compare_examples.py) builds each C program, runs it beside its
+port and fails when the two print or write anything different. It runs on every pull request and every
+day, on the master branches of MobilityDB, PyMEOS-CFFI and PyMEOS.
