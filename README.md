@@ -21,6 +21,8 @@ The examples provided are divided in three folders:
   | [ais_transform](./MEOS_Examples/ais_transform.py), [floatspanset_agg](./MEOS_Examples/floatspanset_agg.py), [geo_inout](./MEOS_Examples/geo_inout.py) | Transforms coordinates, aggregates span sets, reads and writes geometries |
 - [PyMEOS Examples](./PyMEOS_Examples)  
   Replicas of [Tutorial Programs of MEOS](https://www.libmeos.org/tutorialprograms/) using PyMEOS.
+  - [Getting started](./PyMEOS_Examples/Getting_Started.ipynb): Reads a moving point, computes its
+    length and its speed, moves it in time and clips it to a polygon
   - [AIS](./PyMEOS_Examples/AIS.ipynb): Contains the PyMEOS examples using AIS data 
     - [Reading from File](https://libmeos.org/tutorialprograms/meos_read_ais/)
     - [Assembling Trips](https://libmeos.org/tutorialprograms/meos_assemble_ais/)

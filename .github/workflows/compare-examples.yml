@@ -104,3 +104,19 @@ jobs:
         run: >-
           python tools/compare_examples.py --conninfo "$CONNINFO"
           "${{ steps.provision.outputs.mobilitydb-src }}"
+
+      # The figures are drawn and not compared: their bytes follow the version of matplotlib
+      - name: The getting-started notebook prints what it holds
+        env:
+          LD_LIBRARY_PATH: /usr/local/lib
+        run: |
+          pip install matplotlib shapely ipykernel nbconvert
+          jupyter nbconvert --to notebook --execute --output-dir "$RUNNER_TEMP" \
+            PyMEOS_Examples/Getting_Started.ipynb
+          printed() {
+            jq -r '.cells[].outputs[]? | select(.output_type == "stream") | .text | add' "$1"
+          }
+          printed PyMEOS_Examples/Getting_Started.ipynb > "$RUNNER_TEMP/held.txt"
+          printed "$RUNNER_TEMP/Getting_Started.ipynb" > "$RUNNER_TEMP/printed.txt"
+          test -s "$RUNNER_TEMP/held.txt"
+          diff "$RUNNER_TEMP/held.txt" "$RUNNER_TEMP/printed.txt"
